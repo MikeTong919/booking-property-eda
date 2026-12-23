@@ -1,3 +1,4 @@
+> **Credit:** This repository is a copy of [udesh/booking-property-eda](https://github.com/udesh/booking-property-eda). All credit for the original work goes to its authors and contributors.
 
 <hr>
 
