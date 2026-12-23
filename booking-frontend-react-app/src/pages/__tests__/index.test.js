@@ -1,19 +1,17 @@
-import Index from '..';
+import React from 'react';
 import renderer from 'react-test-renderer';
+import Index from '..';
+import MDayPicker from '../../components/MDayPicker';
 
-jest.mock('umi-plugin-locale');
+jest.mock('umi', () => ({
+  Link: ({ to, children }) => <a href={to}>{children}</a>,
+}));
 
 describe('Page: index', () => {
-  it('Render correctly', () => {
-    const wrapper = renderer.create(<Index />);
-    expect(wrapper.root.children.length).toBe(1);
-    const outerLayer = wrapper.root.children[0];
-    expect(outerLayer.type).toBe('div');
-    expect(outerLayer.children.length).toBe(2);
-    const getStartLink = outerLayer.findAllByProps({
-      href: 'https://umijs.org/guide/getting-started.html',
-    });
-    expect(getStartLink.length).toBe(1);
-    expect(getStartLink[0].children).toMatchObject(['Mock text']);
+  it('shows the date picker and a link to the properties page', () => {
+    const { root } = renderer.create(<Index />);
+    expect(root.findAllByType(MDayPicker).length).toBe(1);
+    const link = root.findByProps({ href: '/properties' });
+    expect(link.children).toEqual(['Select dates and go to Properties']);
   });
 });
